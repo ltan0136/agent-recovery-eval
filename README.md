@@ -97,6 +97,12 @@ recovery-eval model --backend api --tool-protocol native --model YOUR_MODEL --ba
 
 ## 7. 结果文件与项目结构
 
+分享结果时，可以把 `summary.json` 导出为独立的 HTML 页面。页面只展示回合数、成功数和各项比例，保留内置规则策略的名称，其他评测组用匿名编号标识。原始 `report.html` 包含样例轨迹和模型输出，供内部审查。
+
+```bash
+recovery-eval export-summary --summary runs/review/summary.json --out reports/review-summary.html
+```
+
 每次运行生成 `episodes.jsonl`、`summary.json`、`metrics.csv`、`example_traces.json`、自包含 `report.html` 和含校验和的 `manifest.json`。
 
 `summary.json` 中有三项指标帮助解读运行结果。

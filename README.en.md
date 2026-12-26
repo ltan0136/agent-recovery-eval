@@ -103,6 +103,12 @@ Set your own model and endpoint. The runner reads API keys only from environment
 
 ## 7. Output files and project layout
 
+To share results, export `summary.json` as a standalone HTML page. It lists episode counts, successes, and rates. Built-in policies keep their names. Other groups receive anonymous numbers. Keep the original `report.html` for internal review because it includes example traces and model outputs.
+
+```bash
+recovery-eval export-summary --summary runs/review/summary.json --out reports/review-summary.html
+```
+
 Each run produces `episodes.jsonl`, `summary.json`, `metrics.csv`, `example_traces.json`, a self-contained `report.html`, and a `manifest.json` with checksums.
 
 Three metrics in `summary.json` help interpret the results.
