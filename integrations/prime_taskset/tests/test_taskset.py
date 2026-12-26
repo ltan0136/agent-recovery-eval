@@ -1,20 +1,20 @@
 """Validate actual Verifiers v1 Taskset loading and rewards without inference."""
 
 import asyncio
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-try:
+# Only an absent optional SDK should skip this suite. Surface incompatible imports.
+SDK_AVAILABLE = find_spec("verifiers") is not None
+if SDK_AVAILABLE:
     from recovery_diagnosis import DiagnosisConfig, DiagnosisTaskset, load_environment
     from verifiers.v1 import Trace
     from verifiers.v1.configs.agent import AgentConfig
-    from verifiers.v1.runtimes.subprocess import SubprocessConfig
+    from verifiers.v1.configs.runtime import SubprocessConfig
     from verifiers.v1.trace import AgentInfo, TraceTask
-    SDK_AVAILABLE = True
-except ImportError:
-    SDK_AVAILABLE = False
 
 
 @unittest.skipUnless(SDK_AVAILABLE, "Install verifiers==0.4.1 for native Taskset checks")
