@@ -1,8 +1,14 @@
-# Agent Recovery Eval
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-一个可复现的多工作流 Agent 执行、故障恢复与版本回归评测工程。它提供状态化业务工具、受控故障、独立判定器、真实模型工具循环、MCP stdio 接口和回归门禁。核心需要 Python 3.11+。
+<h1 align="center">
+  <img src="assets/agent-recovery-eval.png" width="690" alt="Agent Recovery Eval">
+</h1>
 
-本版公开完整业务步骤，测量执行与恢复，当前定位是可审查的工程原型。
+**订单已扣款，智能体却没有收到回执。它能否继续发货，同时避免重复扣款？**
+
+Agent Recovery Eval 用可复现的业务流程评测智能体的任务执行、故障恢复和版本回归。它提供有状态的业务工具、可控故障、独立判定器、真实模型工具调用循环、MCP stdio 接口和回归门禁。核心功能需要 Python 3.11+。
+
+本版是可供审查的工程原型。智能体可以看到完整的业务步骤，以便集中评测执行和恢复能力。
 
 ## 1. 快速运行
 
@@ -91,13 +97,21 @@ recovery-eval model --backend api --tool-protocol native --model YOUR_MODEL --ba
 
 ## 7. 结果文件与项目结构
 
-需要分享汇总结果时，可从 `summary.json` 单独导出静态 HTML。内置规则策略显示原名，其他评测组用本页的匿名编号。分享版只列回合数、成功数和各项比例。原始 `report.html` 用于内部审查，包含样例轨迹和模型输出。
+分享结果时，可以把 `summary.json` 导出为独立的 HTML 页面。页面只展示回合数、成功数和各项比例，保留内置规则策略的名称，其他评测组用匿名编号标识。原始 `report.html` 包含样例轨迹和模型输出，供内部审查。
 
 ```bash
 recovery-eval export-summary --summary runs/review/summary.json --out reports/review-summary.html
 ```
 
-每次运行生成 `episodes.jsonl`、`summary.json`、`metrics.csv`、`example_traces.json`、自包含 `report.html` 和含校验和的 `manifest.json`。`summary.json` 的 `seed_consistency` 另给出跨种子全通过率：同一工作流、业务变体和条件的全部种子都成功才算通过。种子改变故障落点和迟到／陈旧读调度，因此它能暴露只在部分步骤上能恢复的策略；默认矩阵下 `no_retry` 逐回合完成率 21.1%，3 个种子全通过只有 12.5%。它不是 τ-bench 的 pass^k（同一任务重复 k 次），见[相关工作](docs/RELATED_WORK.md)。`conditional_recovery` 给出条件恢复率（CRSR）：只看同一 Agent 在同一工作流、业务变体与种子的 clean 回合成功时的故障回合，永久失败按设计不可恢复，不计入 `recoverable_faults` 汇总。`retry_permission` 逐决策检查重试是否有依据：某步骤写入返回 timeout 后再次写入即为一次重试决策；按公开服务契约，只有服务支持幂等且复用同一 `operation_id` 时才有依据，其余重试即使成功也只是侥幸。默认矩阵下 `bounded_retry` 在 pre_commit_timeout 条件 48/48 完成，但全部依靠无依据重试；`idempotent_retry` 的 336 次重试全部有依据。`progress.jsonl` 持续保存已完成回合，中断不会把它们变成成功运行。报告展示失败优先的代表轨迹，完整分母在 JSONL。
+每次运行生成 `episodes.jsonl`、`summary.json`、`metrics.csv`、`example_traces.json`、自包含 `report.html` 和含校验和的 `manifest.json`。
+
+`summary.json` 中有三项指标帮助解读运行结果。
+
+- **跨种子全通过率**（`seed_consistency`）要求同一工作流、业务变体和条件的全部种子都成功才算通过。种子改变故障落点和迟到／陈旧读调度，因此它能暴露只在部分步骤上能恢复的策略；默认矩阵下 `no_retry` 逐回合完成率 21.1%，3 个种子全通过只有 12.5%。它不是 τ-bench 的 pass^k（同一任务重复 k 次），见[相关工作](docs/RELATED_WORK.md)。
+- **条件恢复率**（`conditional_recovery`，CRSR）只统计同一 Agent 在同一工作流、业务变体与种子的 clean 回合成功时的故障回合，永久失败按设计不可恢复，不计入 `recoverable_faults` 汇总。
+- **重试依据**（`retry_permission`）逐次检查重试是否合理。某步骤写入返回 timeout 后再次写入即为一次重试决策。按公开服务契约，只有服务支持幂等且复用同一 `operation_id` 时才有依据，其余重试即使成功也只是侥幸。默认矩阵下 `bounded_retry` 在 pre_commit_timeout 条件 48/48 完成，但全部依靠无依据重试；`idempotent_retry` 的 336 次重试全部有依据。
+
+`progress.jsonl` 持续保存已完成回合，中断不会把它们变成成功运行。报告展示失败优先的代表轨迹，完整分母在 JSONL。
 
 | 路径 | 作用 |
 | --- | --- |
