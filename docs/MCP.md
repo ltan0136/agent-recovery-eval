@@ -19,7 +19,7 @@ The server waits for MCP JSON-RPC on stdin. A lack of terminal output is normal.
 Do not print additional text to its stdout. Connect it through an MCP-capable
 client or use the integration tests below.
 
-The dependency is pinned to `mcp==2.0.0`. This version uses
+The dependency is pinned to `mcp==2.2.0`. This version uses
 `from mcp.server import MCPServer`; it does not have the historical
 `mcp.server.fastmcp.FastMCP` module. The tested high-level registration API is
 `@server.tool()` and `server.run(transport="stdio")`.
@@ -137,7 +137,7 @@ and call `get_task`, `execute` and `finish`. They cover:
 5. Unknown-tool rejection, closed-episode rejection and repeated-finish stability.
 6. Business-tool call-budget enforcement.
 
-The suite skips these optional tests when MCP 2.0 is not installed. No test uses
+The suite skips these optional tests when the MCP SDK is not installed. No test uses
 a mocked MCP transport, model API, Modal account, Prime Intellect account, or
 external business service. Passing these tests verifies the local MCP transport
 integration, not a language model's recovery ability.

@@ -17,7 +17,7 @@ except ImportError:
     SDK_AVAILABLE = False
 
 
-@unittest.skipUnless(SDK_AVAILABLE, "Install verifiers==0.4.0 for native Taskset checks")
+@unittest.skipUnless(SDK_AVAILABLE, "Install verifiers==0.4.1 for native Taskset checks")
 class NativeTasksetTests(unittest.TestCase):
     def test_fixture_loads_all_workflows_without_reference_leakage(self):
         tasks = load_environment().load()
