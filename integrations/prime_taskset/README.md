@@ -1,6 +1,6 @@
 # Prime Verifiers：v0.2 多工作流静态诊断 Taskset
 
-这个独立包将 Agent Recovery Eval v0.2 的**结算后业务状态和已提交操作账本**转换为 Verifiers **0.4.0 原生 v1 Taskset**。模型读取请求及证据，输出严格 JSON：
+这个独立包将 Agent Recovery Eval v0.2 的**结算后业务状态和已提交操作账本**转换为 Verifiers **0.4.1 原生 v1 Taskset**。模型读取请求及证据，输出严格 JSON：
 
 ```json
 {"duplicates": 0, "missing": 0, "success": true}

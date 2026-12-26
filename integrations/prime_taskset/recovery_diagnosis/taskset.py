@@ -1,4 +1,4 @@
-"""Native Verifiers 0.4.0 taskset for offline execution-trace diagnosis."""
+"""Native Verifiers v1 taskset for offline execution-trace diagnosis."""
 
 from __future__ import annotations
 

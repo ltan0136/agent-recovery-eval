@@ -1,4 +1,4 @@
-"""Run one isolated recovery episode as an MCP 2.0 stdio server.
+"""Run one isolated recovery episode as an MCP 2.x stdio server.
 
 Only public task information and ordinary business-tool observations cross the
 MCP boundary. Oracle scores and configuration are written exclusively to a
