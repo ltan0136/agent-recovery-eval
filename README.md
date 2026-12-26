@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/axo.png" width="184" alt="Agent Recovery Eval 的吉祥物阿洛，抱着验收板的六角恐龙">
+</p>
+
 # Agent Recovery Eval
 
 一个可复现的多工作流 Agent 执行、故障恢复与版本回归评测工程。它提供状态化业务工具、受控故障、独立判定器、真实模型工具循环、MCP stdio 接口和回归门禁。核心需要 Python 3.11+。
