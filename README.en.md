@@ -44,6 +44,17 @@ The conditions are `clean`, `pre_commit_timeout`, `lost_ack`, `late_commit`, `st
 
 The four hand-written baselines are `no_retry`, `bounded_retry`, `verify_then_retry`, and `idempotent_retry`. The benefit of stable idempotency keys depends on the simulated service's deduplication contract. Retries cannot guarantee completion under permanent failure.
 
+## Can another worker safely finish an interrupted task?
+
+```sh
+python -m recovery_eval.continuity
+python -m recovery_eval.continuity --without-deduplication --details
+```
+
+Drop a write reply before checkpointing while the service, pending commits and call budget survive. Compare a cursor alone, stable operation IDs and a contract-aware successor. Without deduplication, the last method checks uncertain outcomes once and stops on insufficient evidence. Service-side duplicate delivery can still cause false success. Grading occurs only after late effects settle.
+
+Each case has an uninterrupted control, one cut after each of the first N write attempts (N = plan length), and one run losing all N replies consecutively. Attempts include retries. Planned cuts, reached cuts, verified completions, duplicate effects, false claims and paired regressions have separate counts. Unreached cuts do not count as verified. These are correlated scripted scenarios simulating worker memory loss, not OS crash or durable disk tests.
+
 ## 3. Experiment results
 
 The [experiment log](docs/EXPERIMENTS.md) records release snapshots, actual counts, and findings. A separate experiment archive contains the complete JSONL files and raw model outputs. The repository contains lightweight result snapshots and excludes model weights and large logs.
